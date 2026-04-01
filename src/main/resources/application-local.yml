@@ -1,0 +1,15 @@
+server:
+  port: 8000
+
+spring:
+  datasource:
+    username: root
+    password: Adrielsimo1.
+    url: jdbc:mysql://localhost:3306/db-naissance
+
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    tech.adriel: trace

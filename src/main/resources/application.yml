@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: ms-naissances
+
+  profiles:
+    active: local
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
