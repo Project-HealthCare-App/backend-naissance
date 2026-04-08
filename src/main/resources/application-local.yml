@@ -1,6 +1,10 @@
 server:
   port: 8000
 
+logging:
+  level:
+    tech.adriel: trace
+
 spring:
   datasource:
     username: root
@@ -10,6 +14,9 @@ spring:
   jpa:
     show-sql: true
 
-logging:
-  level:
-    tech.adriel: trace
+  sql:
+    init:
+      mode: always
+
+
+
