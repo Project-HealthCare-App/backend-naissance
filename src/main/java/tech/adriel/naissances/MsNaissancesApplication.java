@@ -15,7 +15,8 @@ import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfi
 public class MsNaissancesApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(MsNaissancesApplication.class, args);
+		SpringApplication.run(
+				MsNaissancesApplication.class, args);
 	}
 
 }
