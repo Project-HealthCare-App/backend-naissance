@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.action.internal.EntityActionVetoException;
 import org.springframework.stereotype.Service;
+import tech.adriel.naissances.shared.entities.Address;
+import tech.adriel.naissances.shared.services.AddressesService;
 import tech.adriel.naissances.shared.services.ValidationsService;
 
 import java.util.List;
@@ -15,12 +17,16 @@ import java.util.Optional;
 @Service
 
 public class ProfilesService {
-
+    private final AddressesService addressesService;
     private final ProfilesRepository profilesRepository;
     private final ValidationsService validationsService;
 
     public void  create(Profile profile) {
         log.info("Nouveau compte avec l'email {}", profile.getEmail());
+        if (profile.getAddress() != null) {
+            Address address = this.addressesService.create(profile.getAddress());
+            profile.setAddress(address);
+        }
         this.validationsService.validateEmail(profile.getEmail());
         this.validationsService.validatePhone(profile.getPhone());
         this.profilesRepository.save(profile);
