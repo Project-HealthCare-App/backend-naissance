@@ -1,12 +1,10 @@
 package tech.adriel.naissances.profiles;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import tech.adriel.naissances.shared.entities.Address;
 
+@Builder
 @Getter
 @Setter
 @AllArgsConstructor
