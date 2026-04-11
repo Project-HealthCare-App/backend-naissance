@@ -3,37 +3,24 @@ package tech.adriel.naissances.profiles;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.hibernate.action.internal.EntityActionVetoException;
 import org.springframework.stereotype.Service;
-import tech.adriel.naissances.shared.entities.Address;
-import tech.adriel.naissances.shared.services.AddressesService;
-import tech.adriel.naissances.shared.services.ValidationsService;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Slf4j
 @AllArgsConstructor
 @Service
 
 public class ProfilesService {
-    private final AddressesService addressesService;
     private final ProfilesRepository profilesRepository;
-    private final ValidationsService validationsService;
+    ProfileMapper profileMapper;
 
-    public void  create(Profile profile) {
-        log.info("Nouveau compte avec l'email {}", profile.getEmail());
-        if (profile.getAddress() != null) {
-            Address address = this.addressesService.create(profile.getAddress());
-            profile.setAddress(address);
-        }
-        this.validationsService.validateEmail(profile.getEmail());
-        this.validationsService.validatePhone(profile.getPhone());
-        this.profilesRepository.save(profile);
-    }
-
-    public List<Profile> search(){
-        return this.profilesRepository.findAll();
+    public Set<ProfileDTO> search(){
+        List<Profile> profiles = this.profilesRepository.findAll();
+        return profiles.stream().map(this.profileMapper::entityToDto).collect(Collectors.toSet());
     }
 
     public Profile read(int id) {
