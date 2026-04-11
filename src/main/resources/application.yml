@@ -1,3 +1,7 @@
+server:
+  servlet:
+    context-path: /api
+
 spring:
   application:
     name: ms-naissances
@@ -8,3 +12,6 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+
+  jackson:
+    default-property-inclusion: non_null
