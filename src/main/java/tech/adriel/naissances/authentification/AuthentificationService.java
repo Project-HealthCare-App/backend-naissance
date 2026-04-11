@@ -4,10 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
-import tech.adriel.naissances.profiles.Profile;
-import tech.adriel.naissances.profiles.ProfileDTO;
-import tech.adriel.naissances.profiles.ProfileMapper;
-import tech.adriel.naissances.profiles.ProfilesRepository;
+import tech.adriel.naissances.profiles.*;
 import tech.adriel.naissances.shared.services.ValidationsService;
 
 @Slf4j
@@ -17,6 +14,7 @@ public class AuthentificationService {
     private ProfileMapper profileMapping;
     private final ProfilesRepository profilesRepository;
     private final ValidationsService validationsService;
+    private final RolesRepository rolesRepository;
 
     private final BCryptPasswordEncoder passwordEncoder;
 
@@ -29,6 +27,9 @@ public class AuthentificationService {
         String userPassword = profileDTO.password();
         String encodedPassword = this.passwordEncoder.encode(userPassword);
         profile.setPassword(encodedPassword);
+
+        Role role = this.rolesRepository.findByName("PUBLIC");
+        profile.setRole(role);
 
         this.validationsService.validateEmail(profile.getEmail());
         this.validationsService.validatePhone(profile.getPhone());
