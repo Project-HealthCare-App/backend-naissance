@@ -9,15 +9,36 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.io.StringWriter;
+import java.util.List;
 import java.util.Map;
 
 @Slf4j
 @Component
 public class EmailsService {
+
+    private final MailpitClient mailpitClient;
+
+    String senderEmail = "adriel@mesnaissances.com";
+    String senderName = "Adriel de mes-naissances.com";
+
+    public EmailsService(MailpitClient mailpitClient) {
+        this.mailpitClient = mailpitClient;
+    }
+
+
+
     public void send(Map<String, String> parameters){
         String message = this.buildMessage(parameters);
         log.info("Le Message est {}", message);
 
+        Map<String, Object> emailParameters = Map.of(
+                "Subject", "Votre code d'activation",
+                "HTML", message,
+                "text", message,
+                "From", Map.of("Email", senderEmail, "Name", senderName),
+                "To", List.of(Map.of("Email", parameters.get("email"), "Name", parameters.get("name")))
+        );
+            this.mailpitClient.send(emailParameters);
     }
 
     private String buildMessage(Map<String, String> parameters) {

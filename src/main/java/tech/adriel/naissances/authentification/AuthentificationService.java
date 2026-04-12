@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import tech.adriel.naissances.notifications.EmailsService;
+import tech.adriel.naissances.notifications.MailpitClient;
 import tech.adriel.naissances.profiles.*;
 import tech.adriel.naissances.security.activations.Activation;
 import tech.adriel.naissances.security.activations.ActivationsService;
