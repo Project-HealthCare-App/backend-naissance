@@ -4,14 +4,11 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.actuate.autoconfigure.security.servlet.ManagementWebSecurityAutoConfiguration;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import tech.adriel.naissances.security.RsaKeys;
 
-@SpringBootApplication(
-		exclude = {
-				SecurityAutoConfiguration.class,
-				ManagementWebSecurityAutoConfiguration.class
-
-		}
-)
+@EnableConfigurationProperties(RsaKeys.class)
+@SpringBootApplication
 public class MsNaissancesApplication {
 
 	public static void main(String[] args) {
