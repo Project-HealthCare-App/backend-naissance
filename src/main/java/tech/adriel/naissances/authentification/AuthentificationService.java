@@ -5,23 +5,28 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import tech.adriel.naissances.profiles.*;
+import tech.adriel.naissances.security.activations.Activation;
+import tech.adriel.naissances.security.activations.ActivationsService;
 import tech.adriel.naissances.shared.services.ValidationsService;
+
+import java.util.Map;
 
 @Slf4j
 @AllArgsConstructor
 @Service
 public class AuthentificationService {
-    private ProfileMapper profileMapping;
+    private final ProfileMapper profileMapper;
     private final ProfilesRepository profilesRepository;
     private final ValidationsService validationsService;
     private final RolesRepository rolesRepository;
+    private final ActivationsService activationsService;
 
     private final BCryptPasswordEncoder passwordEncoder;
 
     public void  create(ProfileDTO profileDTO) {
         log.info("Nouveau compte avec l'email {}", profileDTO.email());
 
-        Profile profile = this.profileMapping.dtoToEntity(profileDTO);
+        Profile profile = this.profileMapper.dtoToEntity(profileDTO);
 
         // Mote de passe encodé
         String userPassword = profileDTO.password();
@@ -33,6 +38,16 @@ public class AuthentificationService {
 
         this.validationsService.validateEmail(profile.getEmail());
         this.validationsService.validatePhone(profile.getPhone());
+        profile = this.profilesRepository.save(profile);
+
+        Activation activation = this.activationsService.create(profile);
+
+        log.info("le code d'activation pour {} est {}", profile.getEmail(), activation.getUserCode());
+    }
+
+    public void activate(Map<String, String> parameters) {
+        Profile profile = this.activationsService.validateAndReturnProfile(parameters);
+        profile.setActive(true);
         this.profilesRepository.save(profile);
     }
 }

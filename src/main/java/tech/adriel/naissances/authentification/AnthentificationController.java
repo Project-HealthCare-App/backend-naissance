@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.*;
 import tech.adriel.naissances.profiles.Profile;
 import tech.adriel.naissances.profiles.ProfileDTO;
 
+import java.util.Map;
+
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 @Slf4j
@@ -20,7 +22,12 @@ public class AnthentificationController {
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping(path = "sign-up")
     public void create(@RequestBody ProfileDTO profileDTO) {
-        log.info("Création du compte {}", profileDTO.email());
         this.authentificationService.create(profileDTO);
+    }
+
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    @PostMapping(path = "activate")
+    public void activate(@RequestBody Map<String, String> parameters) {
+        this.authentificationService.activate(parameters);
     }
 }
