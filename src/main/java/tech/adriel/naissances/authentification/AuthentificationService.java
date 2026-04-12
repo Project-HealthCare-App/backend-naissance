@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import tech.adriel.naissances.notifications.EmailsService;
 import tech.adriel.naissances.profiles.*;
 import tech.adriel.naissances.security.activations.Activation;
 import tech.adriel.naissances.security.activations.ActivationsService;
@@ -19,6 +20,9 @@ public class AuthentificationService {
     private final ProfilesRepository profilesRepository;
     private final ValidationsService validationsService;
     private final RolesRepository rolesRepository;
+
+    private final EmailsService emailsService;
+
     private final ActivationsService activationsService;
 
     private final BCryptPasswordEncoder passwordEncoder;
@@ -41,8 +45,16 @@ public class AuthentificationService {
         profile = this.profilesRepository.save(profile);
 
         Activation activation = this.activationsService.create(profile);
-
         log.info("le code d'activation pour {} est {}", profile.getEmail(), activation.getUserCode());
+
+        this.emailsService.send(
+                Map.of(
+                        "email", profile.getEmail(),
+                        "name", String.format("%s %s", profile.getFirstName(), profile.getLastName()),
+                        "code", "" + activation.getUserCode(),
+                        "template", "activation-code.ftl"
+                )
+        );
     }
 
     public void activate(Map<String, String> parameters) {
