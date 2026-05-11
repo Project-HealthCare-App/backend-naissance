@@ -6,6 +6,7 @@ spring:
   application:
     name: ms-naissances
 
+
   profiles:
     active: local
 

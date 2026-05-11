@@ -1,0 +1,1 @@
+Alter table profiles add column birthDate datetime;

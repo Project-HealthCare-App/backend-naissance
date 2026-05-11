@@ -8,7 +8,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import tech.adriel.naissances.notifications.EmailsService;
-import tech.adriel.naissances.notifications.MailpitClient;
 import tech.adriel.naissances.profiles.*;
 import tech.adriel.naissances.security.activations.Activation;
 import tech.adriel.naissances.security.activations.ActivationsService;
@@ -20,7 +19,7 @@ import java.util.Map;
 @AllArgsConstructor
 @Service
 public class AuthentificationService implements UserDetailsService {
-    private final ProfileMapper profileMapper;
+    private final ProfilesMapper profileMapper;
     private final ProfilesRepository profilesRepository;
     private final ValidationsService validationsService;
     private final RolesRepository rolesRepository;
@@ -32,12 +31,12 @@ public class AuthentificationService implements UserDetailsService {
     private final BCryptPasswordEncoder passwordEncoder;
 
     public void  create(ProfileDTO profileDTO) {
-        log.info("Nouveau compte avec l'email {}", profileDTO.email());
+        log.info("Nouveau compte avec l'email {}", profileDTO.getEmail());
 
         Profile profile = this.profileMapper.dtoToEntity(profileDTO);
 
         // Mote de passe encodé
-        String userPassword = profileDTO.password();
+        String userPassword = profileDTO.getPassword();
         String encodedPassword = this.passwordEncoder.encode(userPassword);
         profile.setPassword(encodedPassword);
 

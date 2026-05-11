@@ -5,6 +5,5 @@ CREATE TABLE activations (
     creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     desactivation DATETIME,
     profiles_id INT,
-    CONSTRAINT activations_profiles_fk
-        FOREIGN KEY (profiles_id) REFERENCES profiles(id)
+    CONSTRAINT activations_profiles_fk FOREIGN KEY (profiles_id) REFERENCES profiles(id)
 );

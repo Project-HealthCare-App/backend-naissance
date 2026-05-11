@@ -6,7 +6,7 @@ create table profiles (
     password varchar (255),
     email varchar (200) unique,
     phone varchar (35) unique,
-    creation datetime not null default current_timestamp,
+    creation datetime default current_timestamp,
 
     addresses_id int ,
     constraint profiles_address_fk foreign key (addresses_id) references addresses (id),

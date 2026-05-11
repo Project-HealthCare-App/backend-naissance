@@ -3,7 +3,7 @@ CREATE TABLE roles (
 	id int auto_increment primary key,
 	name varchar (255),
     descriptions text,
-    creation datetime not null default current_timestamp
+    creation datetime default current_timestamp
 );
 
 insert into roles (name, descriptions) values
@@ -16,7 +16,7 @@ CREATE TABLE permissions (
 	id int auto_increment primary key,
 	name varchar (255),
     descriptions text,
-    creation datetime not null default current_timestamp
+    creation datetime default current_timestamp
 );
 
 insert into permissions (name, descriptions)

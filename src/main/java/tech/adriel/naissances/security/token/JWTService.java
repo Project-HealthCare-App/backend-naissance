@@ -24,8 +24,7 @@ public class JWTService {
                 .claim("username", authentication.getName())
                 .issuer("self")
                 .build();
-        this.jwtEncoder.encode(JwtEncoderParameters.from(jwtClaimsSet))
+        return this.jwtEncoder.encode(JwtEncoderParameters.from(jwtClaimsSet))
                 .getTokenValue();
-        return super.toString();
     }
 }

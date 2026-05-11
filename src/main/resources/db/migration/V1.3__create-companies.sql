@@ -3,6 +3,6 @@ CREATE TABLE companies (
 	name varchar (255) ,
 	description text,
     address_id int ,
-    creation datetime not null default current_timestamp,
+    creation datetime default current_timestamp,
     constraint companies_address_fk foreign key (address_id) references addresses (id)
 );

@@ -5,5 +5,5 @@ create table addresses (
 	street varchar (255),
     city varchar (200),
     country varchar (100),
-    creation datetime not null default current_timestamp
+    creation datetime default current_timestamp
 );

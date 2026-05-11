@@ -7,6 +7,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import tech.adriel.naissances.shared.entities.Address;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -30,6 +31,8 @@ public class Profile implements UserDetails {
     private String email;
     private String phone;
     private String password;
+
+    private LocalDateTime birthDate;
     private boolean active = false;
 
 
@@ -38,7 +41,8 @@ public class Profile implements UserDetails {
     @JoinColumn(name = "addresses_id")
     private Address address;
 
-    @ManyToOne(cascade = {CascadeType.MERGE, CascadeType.DETACH})
+    //@ManyToOne(cascade = {CascadeType.MERGE, CascadeType.DETACH})
+    @ManyToOne(fetch = FetchType.EAGER, cascade = {CascadeType.MERGE, CascadeType.DETACH})
     @JoinColumn(name = "roles_id")
     private Role role;
 
